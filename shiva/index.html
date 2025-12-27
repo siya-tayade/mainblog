@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pooja Tayade | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:#f9fafc;color:#222;line-height:1.6}
+    header{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#667eea,#764ba2);color:white}
+    header h1{font-size:3rem}
+    header p{font-size:1.2rem;margin:10px 0}
+    .btns{margin-top:20px}
+    .btns a{padding:12px 25px;margin:5px;border-radius:30px;text-decoration:none;color:#764ba2;background:white;font-weight:600;transition:.3s}
+    .btns a:hover{transform:scale(1.05)}
+    section{padding:80px 10%}
+    h2{text-align:center;font-size:2.2rem;margin-bottom:40px;color:#764ba2}
+    .about{text-align:center;font-size:1.05rem}
+    .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+    .card{background:white;padding:25px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.08);transition:.3s}
+    .card:hover{transform:translateY(-8px)}
+    .timeline{border-left:3px solid #764ba2;padding-left:30px}
+    .timeline div{margin-bottom:25px}
+    footer{text-align:center;padding:20px;background:#222;color:white}
+    .contact{text-align:center;max-width:600px;margin:auto}
+
+    .contact-form{display:flex;flex-direction:column;gap:15px;margin-top:30px}
+    .contact-form input,.contact-form textarea{padding:12px 15px;border-radius:10px;border:1px solid #ccc;font-size:1rem}
+    .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:#764ba2}
+    .contact-form button{padding:12px;border:none;border-radius:30px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-size:1rem;font-weight:600;cursor:pointer;transition:.3s}
+    .contact-form button:hover{transform:scale(1.05)}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Pooja Tayade</h1>
+  <p id="type"></p>
+  <div class="btns">
+    <a href="#about">About Me</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p class="about">
+    I am a passionate Corporate Technical Trainer with 3+ years of experience delivering placement-oriented training and national-level bootcamps across IIT Guwahati, BITS Pilani (Hyderabad), VNIT Nagpur, and Pune University. I specialize in Python with DSA, Full Stack Development, and mentoring students for real-world industry readiness.
+  </p>
+</section>
+
+<section>
+  <h2>Core Skills</h2>
+  <div class="skills">
+    <div class="card">HTML • CSS • JavaScript • React • Node.js</div>
+    <div class="card">Python • C • C++</div>
+    <div class="card">Data Structures & Algorithms</div>
+    <div class="card">Corporate Readiness Training (CRT)</div>
+    <div class="card">Project Mentorship</div>
+    <div class="card">Workshops & Bootcamps</div>
+  </div>
+</section>
+
+<section>
+  <h2>Experience Highlights</h2>
+  <div class="timeline">
+    <div>✔ Delivered CRT programs aligned with Capgemini & Infosys models</div>
+    <div>✔ Conducted national bootcamps at IITs, NITs, BITS</div>
+    <div>✔ Mentored 5000+ students for placements</div>
+    <div>✔ Guided Full Stack & Python with DSA projects</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="contact">
+    <p>If you have any queries, training requirements, or collaboration ideas — feel free to message me.</p>
+
+    <form id="contactForm" class="contact-form">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+      <p id="status"></p>
+    </form>
+
+    <p style="margin-top:20px">Or reach me directly:</p>
+    <p>Email: <a href="mailto:poojatayadeinfo@gmail.com">poojatayadeinfo@gmail.com</a></p>
+    <a href="https://www.linkedin.com/in/pooja-tayade-a30539284" target="_blank">LinkedIn Profile</a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Pooja Tayade | Corporate Trainer & Full Stack Developer
+</footer>
+
+<!-- Removed EmailJS CDN as we are using simulation for now -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script> -->
+<script>
+  // Typing Effect
+  const text = "Corporate Trainer | Full Stack Developer | Python & DSA Specialist";
+  let i = 0;
+  function typeEffect(){
+    if(i < text.length){
+      document.getElementById("type").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeEffect,80);
+    }
+  }
+  typeEffect();
+
+  // Form Handling with Simulation
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    
+    const btn = this.querySelector('button');
+    const originalText = btn.innerText;
+    const status = document.getElementById("status");
+    
+    // UI Feedback: Sending state
+    btn.innerText = 'Sending...';
+    btn.disabled = true;
+    status.innerHTML = '';
+
+    // Simulate network request (2 seconds)
+    setTimeout(() => {
+      // Reset button
+      btn.innerText = originalText;
+      btn.disabled = false;
+      
+      // Show success message
+      status.innerHTML = "✅ Message sent successfully!";
+      status.style.color = "green";
+      
+      // Alert as requested
+      alert("Form has been submitted");
+      
+      // Clear form
+      this.reset();
+      
+      // Clear success message after 5 seconds
+      setTimeout(() => {
+        status.innerHTML = '';
+      }, 5000);
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>

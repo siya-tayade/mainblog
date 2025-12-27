@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor | Girlie AI CMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand">Girlie AI CMS.</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">View Site</a>
+        <a href="editor.html" class="nav-link active">Editor</a>
+        <button id="themeToggle" class="glass-btn" style="padding: 0.5rem; width: 40px; height: 40px; justify-content: center;">
+          🌙
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+    <div class="editor-layout">
+      
+      <!-- Sidebar / Widget Area -->
+      <aside class="sidebar glass-panel" style="padding: 1.5rem; height: fit-content;">
+        <div class="todo-widget">
+          <h3>📝 Daily To-Do</h3>
+          <div class="todo-input-group" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+            <input type="text" id="todoInput" class="form-control" placeholder="New task..." style="padding: 0.5rem;">
+            <button id="addTodoBtn" class="glass-btn primary" style="padding: 0.5rem 1rem;">+</button>
+          </div>
+          <div class="todo-list" id="todoList">
+            <!-- Tasks rendered here -->
+          </div>
+          <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+            <span id="completedCount">0</span>/ <span id="totalCount">0</span> completed
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Editor -->
+      <div class="editor-main glass-panel" style="padding: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border);">
+          <h2 id="pageTitle" style="font-family: var(--font-display);">Create New Post</h2>
+          <div style="display: flex; gap: 0.5rem;">
+            <a href="index.html" class="glass-btn">Cancel</a>
+            <button id="saveBtn" class="glass-btn primary">Publish Post</button>
+          </div>
+        </div>
+
+        <form id="postForm">
+          <div class="form-group">
+            <label for="title">Post Title</label>
+            <input type="text" id="title" class="form-control" placeholder="Enter an engaging title" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" class="form-control" required>
+                <option value="">Select Category...</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Generative AI">Generative AI</option>
+                <option value="Prompt Engineering">Prompt Engineering</option>
+                <option value="DevOps">DevOps</option>
+                <option value="AWS Cloud">AWS Cloud</option>
+                <option value="AI Tools">AI Tools</option>
+                <option value="Career in AI">Career in AI</option>
+                <option value="Women in Tech">Women in Tech</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tags">Tags (comma separated)</label>
+              <input type="text" id="tags" class="form-control" placeholder="javascript, web, coding">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="author">Author Name</label>
+            <input type="text" id="author" class="form-control" placeholder="Your Name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="image">Cover Image URL</label>
+            <input type="url" id="image" class="form-control" placeholder="https://source.unsplash.com/..." required>
+          </div>
+
+          <div class="form-group">
+            <label>Content (Markdown Supported)</label>
+            <div class="markdown-editor" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; height: 500px;">
+              <textarea id="content" class="editor-textarea" placeholder="# Start writing your story..." style="width: 100%; height: 100%; resize: none; padding: 1rem;"></textarea>
+              <div id="preview" class="preview-area post-content" style="padding: 1rem; font-size: 0.9rem; overflow-y: auto;">
+                <p style="color: var(--text-muted);">Preview will appear here...</p>
+              </div>
+            </div>
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/todo.js"></script>
+  <script src="js/editor.js"></script>
+  <script>
+    // Theme Toggle Logic
+    const toggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    if(localStorage.getItem('theme') === 'light') {
+      body.classList.add('light-mode');
+      toggle.textContent = '☀️';
+    }
+
+    toggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const isLight = body.classList.contains('light-mode');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      toggle.textContent = isLight ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>

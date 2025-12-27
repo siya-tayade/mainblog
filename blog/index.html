@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Girlie AI | Future of Tech</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <nav class="navbar glass-panel" style="border-radius: 0; border: none; border-bottom: 1px solid var(--glass-border);">
+    <div class="nav-content">
+      <a href="index.html" class="brand">Girlie AI.</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#feed" class="nav-link">Blog Feed</a>
+        <a href="#" class="nav-link" id="loginLink">Admin Login</a>
+        <button id="themeToggle" class="glass-btn" style="padding: 0.5rem; width: 40px; height: 40px; justify-content: center;">
+          🌙
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <h1>
+        <span>The Future is Female & Artificial</span>
+        Building the AI Revolution with Style
+      </h1>
+      <p>Master Generative AI, Prompt Engineering, and Cloud Computing with our aesthetic guides.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="#feed" class="glass-btn primary">Start Reading</a>
+        <a href="#" class="glass-btn">Subscribe</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Featured Carousel -->
+  <section class="carousel-container" id="featuredCarousel">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- Slides injected by JS -->
+    </div>
+    <div class="carousel-nav">
+      <button class="carousel-btn" id="prevSlide">←</button>
+      <button class="carousel-btn" id="nextSlide">→</button>
+    </div>
+  </section>
+
+  <main class="container" id="feed">
+    
+    <div class="search-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search for AI, AWS, or DevOps...">
+    </div>
+
+    <div class="categories" id="tagFilters">
+      <button class="category-pill active" data-category="all">All</button>
+      <button class="category-pill" data-category="Artificial Intelligence">Artificial Intelligence</button>
+      <button class="category-pill" data-category="Generative AI">Generative AI</button>
+      <button class="category-pill" data-category="Prompt Engineering">Prompt Engineering</button>
+      <button class="category-pill" data-category="DevOps">DevOps</button>
+      <button class="category-pill" data-category="AWS Cloud">AWS Cloud</button>
+      <button class="category-pill" data-category="Career in AI">Career in AI</button>
+      <button class="category-pill" data-category="Women in Tech">Women in Tech</button>
+    </div>
+
+    <div class="blog-grid" id="blogGrid">
+      <!-- Blog Cards will be rendered here -->
+    </div>
+
+  </main>
+
+  <footer style="text-align: center; padding: 4rem 2rem; color: var(--text-muted); margin-top: 4rem; border-top: 1px solid var(--glass-border);">
+    <p>&copy; 2023 Girlie AI Platform. <br>Made with 💖 and Code.</p>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="glass-panel auth-box">
+      <h2>Admin Access</h2>
+      <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Enter passcode to access CMS</p>
+      <input type="password" id="adminPass" class="search-input" placeholder="Password..." style="margin-bottom: 1.5rem;">
+      <button class="glass-btn primary" id="authBtn" style="width: 100%; justify-content: center;">Login</button>
+      <button class="glass-btn" id="closeModal" style="width: 100%; justify-content: center; margin-top: 0.5rem;">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Admin FAB -->
+  <a href="editor.html" class="fab" id="createPostFab" style="display: none; text-decoration: none;">
+    ✎
+  </a>
+
+  <script src="js/storage.js"></script>
+  <script src="js/image-mapper.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
